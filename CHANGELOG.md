@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — iPhoneホーム画面用の入口ページ（試作 v0.1.0）
+- `html/launch/index.html` を追加。GASアプリをiPhoneのホーム画面からアイコンつき・全画面で開くための入口。GASのURLはページに書かず、URLの#以降にだけ持つ（サーバーへ送られない）。開けるのは `script.google.com` のWeb Appだけ。
+- 実機で「そのまま移動」と「埋め込み」のどちらが全画面になるかを確かめるための試作。GitHub Pagesでの配信が前提。
+
 ## 2026-12-20 — 全CatAppsのアイコンを複数サイズで整備
 - `images/icons/<AppName>/` を新設し、23アプリの 32・64・180・192・512px を追加（ホーム画面・Webアプリ用の180/192/512は角なしの正方形）。
 - ファビコンがなかったアプリの図案を新規作成：CatAI・CatBackup・CatCard・CatCastleConsole・CatGASDeploymentManager・CatGPT・CatMemos・CatNote・CatWidgets・FcgCore・FcgRecruit（SVG原本つき）。
