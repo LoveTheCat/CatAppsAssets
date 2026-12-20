@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="" id="touchIcon">
 <link rel="icon" href="" id="favIcon">
 <title>CatApp</title>
-<!-- CatApps launch page (試作 v0.1.1 / 2026-12-20). GASアプリをiPhoneのホーム画面から開くための入口。
+<!-- CatApps launch page (試作 v0.1.2 / 2026-12-20). GASアプリをiPhoneのホーム画面から開くための入口。
      GASのURLはページに書かず、URLの#以降（サーバーへ送られない）にだけ持つ。 -->
 <style>
   html,body{margin:0;height:100%;background:#171717;color:#eee;font-family:-apple-system,system-ui,sans-serif}
@@ -35,8 +35,8 @@
   <div class="muted">アプリとGASのURLを選ぶと、そのアプリ専用の入口ページになります。URLはこのiPhoneのホーム画面のアイコンの中にだけ残り、どこにも保存されません。</div>
   <label for="app">アプリ</label>
   <select id="app"></select>
-  <label for="url">GASのURL（https://script.google.com/…/exec）</label>
-  <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+  <label for="url">GASのURL</label>
+  <input id="url" type="url" inputmode="url" autocomplete="off">
   <label>開き方（試作のため2通り）</label>
   <div class="row">
     <label><input type="radio" name="mode" value="go" checked>そのまま移動</label>
@@ -79,12 +79,13 @@
 
   if(!okUrl(p.u)||!okApp(p.a)){
     // 作成画面
-    var sel=$('app');APPS.forEach(function(a){var o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o)});
+    var sel=$('app');var o0=document.createElement('option');o0.value='';o0.textContent='選んでください';sel.appendChild(o0);APPS.forEach(function(a){var o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o)});
     if(okApp(p.a))sel.value=p.a;
     $('setup').hidden=false;
     $('make').onclick=function(){
       var a=sel.value,u=$('url').value.trim(),m=(document.querySelector('input[name=mode]:checked')||{}).value||'go';
-      if(!okUrl(u)){$('err').textContent='GASのWeb AppのURL（https://script.google.com/…/exec）を入れてください。';return}
+      if(!okApp(a)){$('err').textContent='アプリを選んでください。';return}
+      if(!okUrl(u)){$('err').textContent='GASのWeb AppのURLを入れてください。';return}
       location.hash='a='+encodeURIComponent(a)+'&m='+encodeURIComponent(m)+'&u='+encodeURIComponent(u);
       location.reload();
     };
