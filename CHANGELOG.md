@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — 入口ページ 試作 v0.1.1
+- Google Workspaceのドメイン形式のURL（`/a/macros/<domain>/s/…/exec`）を受け付けなかった不具合を修正。
+
 ## 2026-12-20 — iPhoneホーム画面用の入口ページ（試作 v0.1.0）
 - `html/launch/index.html` を追加。GASアプリをiPhoneのホーム画面からアイコンつき・全画面で開くための入口。GASのURLはページに書かず、URLの#以降にだけ持つ（サーバーへ送られない）。開けるのは `script.google.com` のWeb Appだけ。
 - 実機で「そのまま移動」と「埋め込み」のどちらが全画面になるかを確かめるための試作。GitHub Pagesでの配信が前提。
