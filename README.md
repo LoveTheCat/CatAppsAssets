@@ -28,7 +28,9 @@ Not allowed:
 
 ## Layout
 
-- `images/favicons/<AppName>.png` — GAS/web favicons
+- `images/favicons/<AppName>.png` — GAS/web favicons (64×64, canonical)
+- `images/favicons/<AppName>.svg` — vector source of the icon (where one exists)
+- `images/icons/<AppName>/<AppName>-<size>.png` — the same icon in 32 / 64 / 180 / 192 / 512 px. 32 and 64 keep the rounded corners; 180 (apple-touch-icon), 192 and 512 (web app manifest) are full-bleed squares because iOS/Android apply their own mask
 - `images/<category>/...` — other public images
 - `html/...` — exceptional public static HTML
 - `data/<AppName>/...` — non-secret config/rules JSON mirrored from a private
