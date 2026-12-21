@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 — FcgExtensionの診療月の境目を配信
+- `data/fcgextension/claim-month.json`（cutoffDay 10）を追加。FcgExtension v0.48.0 以降が自動で読む。このファイルが正本。
+
 ## 2026-12-20 — CatMobileのアイコン、入口ページ v0.2.0
 - CatMobileのアイコン（SVG原本・64px・32/64/180/192/512px）を追加。
 - 入口ページの対象アプリを、`images/icons/` にある全アプリ（FcgPortal・CatMobile等）に広げた。CatMobileからの「ホーム画面に追加」で使う。
