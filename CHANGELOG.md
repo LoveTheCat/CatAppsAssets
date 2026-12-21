@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 — FcgExtensionの通信設定を配信
+- `data/fcgextension/digikar-tuning.json` を追加。FcgExtension v0.49.0 以降が自動で読む。このファイルが正本。
+
 ## 2026-12-21 — FcgExtensionの診療月の境目を配信
 - `data/fcgextension/claim-month.json`（cutoffDay 10）を追加。FcgExtension v0.48.0 以降が自動で読む。このファイルが正本。
 
