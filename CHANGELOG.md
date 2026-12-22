@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 — FcgBackofficeのアイコン
+- FcgBackofficeのアイコン（SVG原本・64px・32/64/180/192/512px）を追加。
+
 ## 2026-12-21 — FcgExtensionの通信設定を配信
 - `data/fcgextension/digikar-tuning.json` を追加。FcgExtension v0.49.0 以降が自動で読む。このファイルが正本。
 
