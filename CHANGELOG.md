@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — FcgExtensionの点検ルール 第6版（文言の短縮だけ）
+- `data/fcgextension/recept-rules.json`：点検結果の文言を「訪問日コメント：なし」のような1行の短い形にした。縦スクロールが増えるため（本人指示）。判定の条件は変えていない。訪問日コメントの日付ごとの文言（カルテなし・訪問でない・読めない・確認できず）も、このファイルから直せるようにした。
+
 ## 2026-12-23 — FcgExtensionのヘルプの文章を配信、設定に版の番号
 - `data/fcgextension/help.json` を追加。FcgExtension v0.102.0 以降が自動で読む。このファイルが正本。直したら `version` を1つ上げる（FcgExtension#202）。
 - `claim-month.json` と `digikar-tuning.json` に `version`（後者は `updatedAt` も）を追加。値は変えていない。前の版の拡張は、足した項目を読み飛ばす（FcgExtension#203）。

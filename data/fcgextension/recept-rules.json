@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 5,
-  "updatedAt": "2026-12-19T04:30:00Z",
+  "version": 6,
+  "updatedAt": "2026-12-23T05:05:00Z",
   "rules": [
     {
       "id": "zaiisoukan-comment-check",
@@ -19,15 +19,34 @@
       "finding": {
         "onMissing": {
           "id": "zaiisoukan-comment-missing",
-          "title": "在医総管の選択式コメント未入力",
-          "detail": "【{shortName}】に「往診又は訪問診療年月日」の選択式コメントが見当たりません。算定もれ・記載もれがないか確認してください。"
+          "title": "訪問日コメント",
+          "detail": "なし"
         },
         "onMismatch": {
           "id": "zaiisoukan-comment-date-mismatch",
-          "title": "在医総管の選択式コメントの日付が訪問日と不一致",
-          "detail": "【{shortName}】の選択式コメントの日付が、実際の訪問日と一致していないようです。確認してください。"
+          "title": "訪問日コメント",
+          "detail": "日付ちがい"
         },
-        "note": "算定データ（処置・行為）を実際に読んで判定しています。"
+        "onMismatchNoKarte": {
+          "id": "zaiisoukan-comment-check:no-karte",
+          "title": "訪問日コメント",
+          "detail": "{date} カルテなし"
+        },
+        "onMismatchWrongSpecialty": {
+          "id": "zaiisoukan-comment-check:wrong-specialty",
+          "title": "訪問日コメント",
+          "detail": "{date} 訪問・往診でない"
+        },
+        "onUnreadable": {
+          "id": "zaiisoukan-comment-check:unreadable",
+          "title": "訪問日コメント",
+          "detail": "日付を読めない"
+        },
+        "onUnverified": {
+          "id": "zaiisoukan-comment-check:unverified",
+          "title": "訪問日コメント",
+          "detail": "{date} 確認できず（手で確認）"
+        }
       }
     },
     {
@@ -46,10 +65,9 @@
       "finding": {
         "main": {
           "id": "examination-not-calculated",
-          "title": "検査項目が算定対象外になっています",
-          "detail": "【検査】{name} が、算定対象外（件数に数えない扱い）として記録されています。意図的な除外か確認してください。"
-        },
-        "note": "算定データ（処置・行為）を実際に読んで判定しています。"
+          "title": "検査",
+          "detail": "{name}：算定しない設定"
+        }
       }
     },
     {
@@ -70,20 +88,19 @@
       "finding": {
         "main": {
           "id": "seikatsu-memo-missing",
-          "title": "施設「生習管2」に対応する算定が見当たりません",
-          "detail": "施設に「生習管2」とありますが、本日の算定データに「生活習慣病管理料2」が見当たりません。算定もれがないか確認してください。"
+          "title": "生習管2",
+          "detail": "算定なし"
         },
         "periodMissing": {
           "id": "seikatsu-memo-period-missing",
-          "title": "施設「生習管2」に対応する算定が{period}見当たりません",
-          "detail": "施設に「生習管2」とありますが、{period}（月初〜末日）の算定データに「生活習慣病管理料2」が1件も見当たりません。算定もれがないか確認してください。"
+          "title": "生習管2",
+          "detail": "{period}の算定なし"
         },
         "onExtra": {
           "id": "seikatsu-memo-unexpected",
-          "title": "施設に「生習管2」が無いのに「生活習慣病管理料2」を算定しています",
-          "detail": "本日の算定データに「生活習慣病管理料2」がありますが、施設に「生習管2」の記載が見当たりません。算定対象かどうか、施設の記載もれがないか確認してください。"
-        },
-        "note": "デジカルの「施設」欄と算定データ（処置・行為）を実際に読んで判定しています。"
+          "title": "生習管2",
+          "detail": "施設欄にないのに算定"
+        }
       }
     },
     {
@@ -104,20 +121,19 @@
       "finding": {
         "main": {
           "id": "tsuin-seishin-memo-missing",
-          "title": "施設「通院精神」に対応する算定が見当たりません",
-          "detail": "施設に「通院精神」とありますが、本日の算定データに「通院精神療法」が見当たりません。算定もれがないか確認してください。"
+          "title": "通院精神",
+          "detail": "算定なし"
         },
         "periodMissing": {
           "id": "tsuin-seishin-memo-period-missing",
-          "title": "施設「通院精神」に対応する算定が{period}見当たりません",
-          "detail": "施設に「通院精神」とありますが、{period}（日曜〜土曜）の算定データに「通院精神療法」が1件も見当たりません。算定もれがないか確認してください。"
+          "title": "通院精神",
+          "detail": "{period}の算定なし"
         },
         "onExtra": {
           "id": "tsuin-seishin-memo-unexpected",
-          "title": "施設に「通院精神」が無いのに「通院精神療法」を算定しています",
-          "detail": "本日の算定データに「通院精神療法」がありますが、施設に「通院精神」の記載が見当たりません。算定対象かどうか、施設の記載もれがないか確認してください。"
-        },
-        "note": "デジカルの「施設」欄と算定データ（処置・行為）を実際に読んで判定しています。"
+          "title": "通院精神",
+          "detail": "施設欄にないのに算定"
+        }
       }
     }
   ],
