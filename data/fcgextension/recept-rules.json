@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 8,
-  "updatedAt": "2026-12-23T09:30:00Z",
+  "version": 9,
+  "updatedAt": "2026-12-23T10:30:00Z",
   "rules": [
     {
       "id": "zaiisoukan-comment-check",
@@ -96,7 +96,19 @@
         },
         "billed": {
           "shortNameIncludes": "生活習慣病管理料"
-        }
+        },
+        "exclusive": [
+          {
+            "shortNameIncludes": "通院精神療法"
+          },
+          {
+            "shortNameIncludes": "在宅精神療法"
+          },
+          {
+            "shortNameIncludes": "特定疾患療養管理料",
+            "label": "特定疾患療養管理料"
+          }
+        ]
       },
       "finding": {
         "main": {
@@ -128,6 +140,12 @@
           "code": "R305",
           "title": "生活習慣病管理料",
           "detail": "電話再診で算定"
+        },
+        "exclusive": {
+          "id": "seikatsu-memo-exclusive",
+          "code": "R306",
+          "title": "生活習慣病管理料",
+          "detail": "{other}と併算定（確認）"
         }
       }
     },
@@ -144,7 +162,17 @@
             "shortNameIncludes": "通院精神療法"
           }
         },
-        "period": "week"
+        "period": "week",
+        "exclusive": [
+          {
+            "shortNameIncludes": "生活習慣病管理料2",
+            "label": "生活習慣病管理料2"
+          },
+          {
+            "shortNameIncludes": "特定疾患療養管理料",
+            "label": "特定疾患療養管理料"
+          }
+        ]
       },
       "finding": {
         "main": {
@@ -170,6 +198,12 @@
           "code": "R404",
           "title": "通院精神",
           "detail": "電話再診で算定"
+        },
+        "exclusive": {
+          "id": "tsuin-seishin-memo-exclusive",
+          "code": "R405",
+          "title": "通院精神",
+          "detail": "{other}と併算定（確認）"
         }
       }
     }
