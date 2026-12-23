@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — FcgExtension 業務フロー 第2版の配信
+- `flow.json` 第2版：口座振替の「まだ決まっていないこと」の説明が誤っていたので直した。拡張の更新は不要（FcgExtension#234）。
+
 ## 2026-12-23 — FcgExtension 業務フロー 第1版の配信
 - `flow.json` を新設：「毎月の業務フロー」の画面の内容。v0.110.0 以降の拡張が読む（FcgExtension#234）。
 
