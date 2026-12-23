@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 3,
+  "version": 4,
   "updatedAt": "2026-12-23",
   "note": "FcgExtensionのエラー・お知らせの番号。正本はCatAppsAssetsの data/fcgextension/error-messages.json で、自動で配信される。find＝画面の文に含まれる語（一番長く合ったものの番号を出す）、short＝意味、fix＝直し方（どちらもヘルプに出る）。title・next を足すと、画面の見出しと「次にすること」をその文に置き換える。番号は変えない・使い回さない。直したら version を1つ上げ、FcgExtensionの src/shared/error-messages.json にも同じ内容を入れる。患者情報・スタッフ名・アカウント・内部のURLは書かない。",
   "messages": {
@@ -216,7 +216,7 @@
     },
     "E512": {
       "short": "請求表がまだない",
-      "fix": "請求タブの請求表（月次）で、その月の表を作ります。",
+      "fix": "請求タブの月次請求表で、その月の表を作ります。",
       "find": ["請求表がまだありません"]
     },
     "E601": {

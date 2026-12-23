@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — FcgExtension エラー文 第4版の配信
+- `error-messages.json` 第4版：E512の直し方の「請求表（月次）」を「月次請求表」に変えた。番号と照合の語は変えていない（FcgExtension#242）。
+
 ## 2026-12-23 — FcgExtension 業務フロー 第2版の配信
 - `flow.json` 第2版：口座振替の「まだ決まっていないこと」の説明が誤っていたので直した。拡張の更新は不要（FcgExtension#234）。
 
