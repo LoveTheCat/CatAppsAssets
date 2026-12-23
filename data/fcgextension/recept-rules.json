@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 10,
-  "updatedAt": "2026-12-23T14:30:00Z",
+  "version": 11,
+  "updatedAt": "2026-12-23T14:23:00Z",
   "rules": [
     {
       "id": "zaiisoukan-comment-check",
@@ -109,7 +109,19 @@
             "shortNameIncludes": "特定疾患療養管理料",
             "label": "特定疾患療養管理料"
           }
-        ]
+        ],
+        "skipWhen": {
+          "match": {
+            "shortNameIncludes": [
+              "在医総管",
+              "施医総管",
+              "施設総管",
+              "在宅時医学総合管理料",
+              "施設入居時等医学総合管理料"
+            ],
+            "shortNameExcludes": "加算"
+          }
+        }
       },
       "finding": {
         "main": {
@@ -175,7 +187,22 @@
             "shortNameIncludes": "特定疾患療養管理料",
             "label": "特定疾患療養管理料"
           }
-        ]
+        ],
+        "skipWhen": {
+          "match": {
+            "shortNameIncludes": [
+              "在医総管",
+              "施医総管",
+              "施設総管",
+              "在宅時医学総合管理料",
+              "施設入居時等医学総合管理料"
+            ],
+            "shortNameExcludes": "加算"
+          },
+          "findings": [
+            "exclusive"
+          ]
+        }
       },
       "finding": {
         "main": {
@@ -213,5 +240,53 @@
     }
   ],
   "trash": [],
-  "extraRules": []
+  "extraRules": [
+    {
+      "id": "zaiisoukan-included-fees",
+      "name": "在医総管・施医総管に含まれる管理料の確認",
+      "enabled": true,
+      "predicate": {
+        "type": "periodCheck",
+        "period": "month",
+        "target": {
+          "match": {
+            "shortNameIncludes": [
+              "在医総管",
+              "施医総管",
+              "施設総管",
+              "在宅時医学総合管理料",
+              "施設入居時等医学総合管理料"
+            ],
+            "shortNameExcludes": "加算"
+          }
+        },
+        "match": {
+          "shortNameIncludes": [
+            "特定疾患療養管理料",
+            "小児特定疾患カウンセリング料",
+            "小児科療養指導料",
+            "てんかん指導料",
+            "難病外来指導管理料",
+            "皮膚科特定疾患指導管理料",
+            "小児悪性腫瘍患者指導管理料",
+            "糖尿病透析予防指導管理料",
+            "慢性腎臓病透析予防指導管理料",
+            "生活習慣病管理料",
+            "在宅寝たきり患者処置指導管理料"
+          ],
+          "shortNameExcludes": "加算"
+        },
+        "operator": ">=",
+        "value": 1
+      },
+      "finding": {
+        "main": {
+          "id": "zaiisoukan-included-fees",
+          "code": "R701",
+          "title": "在宅の管理料",
+          "detail": "{names}は在医総管・施医総管に含まれる"
+        }
+      }
+    }
+  ]
 }
