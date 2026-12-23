@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 2,
+  "version": 3,
   "updatedAt": "2026-12-23",
   "note": "FcgExtensionの「毎月の業務フロー」の画面の内容。正本はCatAppsAssetsの data/fcgextension/flow.json で、自動で配信される。直したら必ず version を1つ上げ（前の内容に戻すときも上げる）、FcgExtensionの src/flow/flow.json にも同じ内容を入れる。誰でも読める場所に置くので、患者情報・スタッフ名・銀行名・アカウント・内部のURLは書かず、人は役割で書く。phases：from〜toは日にち（1日から月末まで、重なりもすき間もなく並べる）、monthは対象の診療月（prev＝前月、this＝当月）。rowsの phases は、色の線を付ける時期。",
   "title": "毎月の業務フロー",
@@ -83,8 +83,8 @@
             "check"
           ],
           "now": "マイティーチェッカーで点検し、デジカルで直す。これを何度か繰り返す",
-          "next": "FcgExの月次点検 → FcgOfficeの月次点検 → マイティーチェッカーの順に点検し、デジカルで直す",
-          "goal": "順番は同じ。FcgOfficeの点検は、FcgExに移せたものから減らす"
+          "next": "FcgExの月次点検 → FcgOfficeの月次点検 → マイティーチェッカーの順に点検し、デジカルで直す。提出の直前に、FcgExの月次点検で全員をもう一度確かめる",
+          "goal": "順番は同じ。最後はFcgExの月次点検で確かめてから提出する。FcgOfficeの点検は、FcgExに移せたものから減らす"
         },
         {
           "task": "カルテの修正の分担",

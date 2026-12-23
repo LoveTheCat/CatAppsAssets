@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 9,
-  "updatedAt": "2026-12-23T10:30:00Z",
+  "version": 10,
+  "updatedAt": "2026-12-23T14:30:00Z",
   "rules": [
     {
       "id": "zaiisoukan-comment-check",
@@ -73,7 +73,8 @@
           "id": "examination-not-calculated",
           "code": "R201",
           "title": "検査",
-          "detail": "{name}：算定しない設定"
+          "detail": "{name}：算定しない設定",
+          "level": "confirm"
         }
       }
     },
@@ -133,7 +134,8 @@
           "id": "seikatsu-memo-self-injection",
           "code": "R304",
           "title": "生活習慣病管理料",
-          "detail": "自己注射と併算定（主病と薬を確認）"
+          "detail": "自己注射と併算定（主病と薬を確認）",
+          "level": "confirm"
         },
         "phone": {
           "id": "seikatsu-memo-phone",
@@ -145,7 +147,8 @@
           "id": "seikatsu-memo-exclusive",
           "code": "R306",
           "title": "生活習慣病管理料",
-          "detail": "{other}と併算定（確認）"
+          "detail": "{other}と併算定（確認）",
+          "level": "confirm"
         }
       }
     },
@@ -203,10 +206,12 @@
           "id": "tsuin-seishin-memo-exclusive",
           "code": "R405",
           "title": "通院精神",
-          "detail": "{other}と併算定（確認）"
+          "detail": "{other}と併算定（確認）",
+          "level": "confirm"
         }
       }
     }
   ],
-  "trash": []
+  "trash": [],
+  "extraRules": []
 }
