@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 14,
-  "updatedAt": "2026-12-23T15:30:00Z",
+  "version": 15,
+  "updatedAt": "2026-12-23T17:00:00Z",
   "rules": [
     {
       "id": "zaiisoukan-comment-check",
@@ -579,13 +579,6 @@
           "title": "在宅精神療法",
           "detail": "算定あり・カルテの記載なし"
         },
-        "noTime": {
-          "id": "home-psychotherapy-no-time",
-          "code": "R802",
-          "title": "在宅精神療法",
-          "detail": "カルテに診療時間（○分）がない",
-          "level": "confirm"
-        },
         "mixed": {
           "id": "home-psychotherapy-mixed",
           "code": "R803",
@@ -598,14 +591,6 @@
           "title": "在宅精神療法",
           "detail": "カルテの記載あり・算定なし",
           "level": "confirm"
-        },
-        "careLevel": {
-          "id": "home-psychotherapy-care-level",
-          "code": "R805",
-          "title": "在宅精神療法",
-          "detail": "介護度を確認",
-          "level": "confirm",
-          "note": "要介護2以上などでなければ、在医総管と両方は取れません（点数の高い在医総管を残します）"
         },
         "candidate": {
           "id": "home-psychotherapy-candidate",

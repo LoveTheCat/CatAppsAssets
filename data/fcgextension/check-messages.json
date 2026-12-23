@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 2,
+  "version": 3,
   "updatedAt": "2026-12-24",
   "note": "FcgExtensionの月次点検の文言。正本はCatAppsAssetsの data/fcgextension/check-messages.json で、自動で配信される。直したら必ず version を1つ上げ、FcgExtensionの src/shared/check-messages.json にも同じ内容を入れる。番号（R…）は変えず、使い回さない。{date} は日付に置き換わる。 catalog は設定の「点検ルールの一覧」の並び（group：home＝訪問診療の患者・outer＝外来の患者・all＝全員、codes：その行に入る番号、more：行を開いたときに書くこと）。載っていない番号は、一覧に自動で足される。",
   "messages": {
@@ -60,15 +60,12 @@
       "text": "精神科の薬・カルテの記載・算定の3つがそろっているか",
       "codes": [
         "R801",
-        "R802",
         "R803",
         "R804",
-        "R805",
         "R806"
       ],
       "more": [
-        "「対象かもしれない」は、月次点検の［項目ごとに見る］にだけ出ます。",
-        "介護度の確認は、難病等の在医総管の人と、包括的支援加算のコメントが要介護3〜5・処置の人には出ません。"
+        "「対象かもしれない」は、月次点検の［項目ごとに見る］にだけ出ます。"
       ]
     },
     {
