@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 13,
-  "updatedAt": "2026-12-23T15:26:00Z",
+  "version": 14,
+  "updatedAt": "2026-12-23T15:30:00Z",
   "rules": [
     {
       "id": "zaiisoukan-comment-check",
@@ -121,6 +121,18 @@
             ],
             "shortNameExcludes": "加算"
           }
+        },
+        "outpatientOnly": {
+          "specialty": "訪問診療",
+          "match": {
+            "shortNameIncludes": "訪問診療料",
+            "shortNameExcludes": "加算"
+          },
+          "findings": [
+            "main",
+            "periodMissing",
+            "onExtra"
+          ]
         }
       },
       "finding": {
@@ -202,6 +214,18 @@
           "findings": [
             "exclusive"
           ]
+        },
+        "outpatientOnly": {
+          "specialty": "訪問診療",
+          "match": {
+            "shortNameIncludes": "訪問診療料",
+            "shortNameExcludes": "加算"
+          },
+          "findings": [
+            "main",
+            "periodMissing",
+            "onExtra"
+          ]
         }
       },
       "finding": {
@@ -241,6 +265,62 @@
   ],
   "trash": [],
   "extraRules": [
+    {
+      "id": "shiisoukan-comment-check",
+      "name": "施医総管の「往診又は訪問診療年月日」選択式コメント確認",
+      "enabled": true,
+      "match": {
+        "shortNameIncludes": [
+          "施医総管",
+          "施設総管",
+          "施設入居時等医学総合管理料",
+          "在宅時医学総合管理料"
+        ],
+        "shortNameExcludes": "加算"
+      },
+      "predicate": {
+        "type": "commentTemplateDateCheck",
+        "templateIncludes": "訪問診療年月日"
+      },
+      "finding": {
+        "onMissing": {
+          "id": "zaiisoukan-comment-missing",
+          "code": "R101",
+          "title": "訪問日コメント",
+          "detail": "なし"
+        },
+        "onMismatch": {
+          "id": "zaiisoukan-comment-date-mismatch",
+          "code": "R102",
+          "title": "訪問日コメント",
+          "detail": "日付ちがい"
+        },
+        "onMismatchNoKarte": {
+          "id": "zaiisoukan-comment-check:no-karte",
+          "code": "R103",
+          "title": "訪問日コメント",
+          "detail": "{date} カルテなし"
+        },
+        "onMismatchWrongSpecialty": {
+          "id": "zaiisoukan-comment-check:wrong-specialty",
+          "code": "R104",
+          "title": "訪問日コメント",
+          "detail": "{date} 訪問・往診でない"
+        },
+        "onUnreadable": {
+          "id": "zaiisoukan-comment-check:unreadable",
+          "code": "R105",
+          "title": "訪問日コメント",
+          "detail": "日付を読めない"
+        },
+        "onUnverified": {
+          "id": "zaiisoukan-comment-check:unverified",
+          "code": "R106",
+          "title": "訪問日コメント",
+          "detail": "{date} カルテを読めず（もう一度点検）"
+        }
+      }
+    },
     {
       "id": "zaiisoukan-included-fees",
       "name": "在医総管・施医総管に含まれる管理料の確認",
