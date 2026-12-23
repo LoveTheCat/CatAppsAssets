@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — FcgExtension v0.105.0 の配信（エラーの番号・ヘルプ・通信の設定）
+- `data/fcgextension/error-messages.json` を追加（第1版）。エラー・お知らせの番号と直し方。FcgExtension v0.105.0 以降が自動で読む。このファイルが正本（FcgExtension#212）。
+- `help.json` 第3版：v0.105.0 の日次点検・経営データ・FAXの説明を追加。前の版の拡張には、その版の説明が出る。
+- `digikar-tuning.json` 第2版：裏の作業の間隔（bgGapMs）と診療時間外の間隔（nightGapMs・nightFrom・nightTo）を追加。値は今までの間隔と同じ。前の版は読み飛ばす。
+
 ## 2026-12-23 — FcgExtensionの点検結果とヘルプに番号、月次点検の文言を配信
 - `data/fcgextension/check-messages.json` を追加（第1版）。月次点検の文言。FcgExtension v0.104.0 以降が自動で読む。このファイルが正本（FcgExtension#211・#212）。
 - `data/fcgextension/recept-rules.json` 第7版：点検結果の番号（R201〜R403）を足し、文言を短くした。判定の条件は変えていない。前の版の拡張は番号を読み飛ばす。

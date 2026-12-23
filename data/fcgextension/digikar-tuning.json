@@ -1,12 +1,16 @@
 {
   "schema": 1,
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-23",
-  "note": "FcgExtensionの通信の間隔などの設定。このファイルが正本で、自動で読まれる。gapMsは通信の間隔、fastGapMsは毎日使う即時点検・日次点検・受付・居宅の間隔。範囲：gapMs・fastGapMs 100〜10000、failLimit 1〜20、holdMinutes 1〜120、pollMs 1000〜60000、billConcurrency 1〜3。1つでも範囲外なら全体を使わない。変えたら version を1つ上げる（戻すときも上げる）。",
+  "note": "FcgExtensionの通信の間隔などの設定。このファイルが正本で、自動で読まれる。gapMsは通信の間隔、fastGapMsは毎日使う即時点検・日次点検・受付・居宅の間隔。範囲：gapMs・fastGapMs 100〜10000、failLimit 1〜20、holdMinutes 1〜120、pollMs 1000〜60000、billConcurrency 1〜3。bgGapMsは裏の作業（月次点検・PDFなど）の間隔、nightGapMsは診療時間外（nightFrom時〜nightTo時、日本時間）の裏の作業の間隔（どちらも100〜10000、v0.105.0から）。1つでも範囲外なら全体を使わない。変えたら version を1つ上げる（戻すときも上げる）。",
   "gapMs": 500,
   "fastGapMs": 150,
   "failLimit": 3,
   "holdMinutes": 10,
   "pollMs": 5000,
-  "billConcurrency": 1
+  "billConcurrency": 1,
+  "bgGapMs": 500,
+  "nightGapMs": 500,
+  "nightFrom": 20,
+  "nightTo": 7
 }
