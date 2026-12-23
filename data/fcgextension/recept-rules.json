@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 12,
-  "updatedAt": "2026-12-23T14:36:00Z",
+  "version": 13,
+  "updatedAt": "2026-12-23T15:26:00Z",
   "rules": [
     {
       "id": "zaiisoukan-comment-check",
@@ -51,7 +51,7 @@
           "id": "zaiisoukan-comment-check:unverified",
           "code": "R106",
           "title": "訪問日コメント",
-          "detail": "{date} 確認できず（手で確認）"
+          "detail": "{date} カルテを読めず（もう一度点検）"
         }
       }
     },
