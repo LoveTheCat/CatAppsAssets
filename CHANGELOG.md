@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — FcgExtension v0.121.0 の配信（点検ルール 第16版・ヘルプ 第16版・月次点検の文言 第4版）
+- `recept-rules.json` 第16版：加算ごとの決まりを足した（FcgExtension#257）。v0.120.0以前のFcgExは、新しい形のルールを飛ばし、R321・R406・R602・R603・R705だけを使う。
+- `help.json` 第16版・`check-messages.json` 第4版：上の説明を足した。
+
 ## 2026-12-24 — FcgExtension 点検ルール 第15版・ヘルプ 第15版・月次点検の文言 第3版の配信
 - `recept-rules.json` 第15版：在宅精神療法の「カルテに診療時間（○分）がない」（R802）と「介護度を確認」（R805）を外した。R805は一旦外したもので、戻すときは第14版の `careLevel` を足す。ほかの指摘は変えていない。拡張の更新は不要（FcgExtension#265）。
 - `help.json` 第15版・`check-messages.json` 第3版：上の2つの説明を外した。

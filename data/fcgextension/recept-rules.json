@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 15,
-  "updatedAt": "2026-12-23T17:00:00Z",
+  "version": 16,
+  "updatedAt": "2026-12-23T18:00:00Z",
   "rules": [
     {
       "id": "zaiisoukan-comment-check",
@@ -108,6 +108,10 @@
           {
             "shortNameIncludes": "特定疾患療養管理料",
             "label": "特定疾患療養管理料"
+          },
+          {
+            "shortNameIncludes": "初診料",
+            "shortNameExcludes": "加算"
           }
         ],
         "skipWhen": {
@@ -251,7 +255,8 @@
           "id": "tsuin-seishin-memo-phone",
           "code": "R404",
           "title": "通院精神",
-          "detail": "電話再診で算定"
+          "detail": "電話再診で算定",
+          "level": "confirm"
         },
         "exclusive": {
           "id": "tsuin-seishin-memo-exclusive",
@@ -627,6 +632,489 @@
           "code": "R807",
           "title": "通院・在宅精神療法",
           "detail": "{period}に{count}回（週1回まで。退院後4週間以内は2回まで）",
+          "level": "confirm"
+        }
+      }
+    },
+    {
+      "id": "home-management-check",
+      "name": "在医総管・施医総管の算定もれと、区分と訪問回数の照合",
+      "enabled": true,
+      "checks": [
+        "monthly"
+      ],
+      "predicate": {
+        "type": "homeManagementCheck",
+        "visitFee": {
+          "shortNameIncludes": "訪問診療料",
+          "shortNameExcludes": "加算"
+        },
+        "ownVisitFee": {
+          "shortNameIncludes": [
+            "訪問診療料(1)1",
+            "訪問診療料(Ⅰ)1"
+          ],
+          "shortNameExcludes": "加算"
+        },
+        "houseCall": {
+          "shortNameIncludes": "往診料",
+          "shortNameExcludes": "加算"
+        },
+        "management": {
+          "shortNameIncludes": [
+            "在医総管",
+            "施医総管",
+            "施設総管",
+            "在宅時医学総合管理料",
+            "施設入居時等医学総合管理料"
+          ],
+          "shortNameExcludes": "加算"
+        },
+        "other": {
+          "shortNameIncludes": "在宅がん医療総合診療料",
+          "shortNameExcludes": "加算"
+        }
+      },
+      "finding": {
+        "noFee": {
+          "id": "home-management-missing",
+          "code": "R702",
+          "title": "在医総管・施医総管",
+          "detail": "訪問診療料があるのに算定なし"
+        },
+        "few": {
+          "id": "home-management-few",
+          "code": "R703",
+          "title": "在医総管・施医総管",
+          "detail": "「月2回以上」の区分なのに訪問が{count}回"
+        },
+        "many": {
+          "id": "home-management-many",
+          "code": "R704",
+          "title": "在医総管・施医総管",
+          "detail": "「月1回」の区分なのに訪問診療料が{count}回",
+          "level": "confirm"
+        }
+      }
+    },
+    {
+      "id": "home-management-twice",
+      "name": "在医総管・施医総管の月2回以上の算定",
+      "enabled": true,
+      "checks": [
+        "monthly"
+      ],
+      "predicate": {
+        "type": "periodCheck",
+        "period": "month",
+        "match": {
+          "shortNameIncludes": [
+            "在医総管",
+            "施医総管",
+            "施設総管",
+            "在宅時医学総合管理料",
+            "施設入居時等医学総合管理料"
+          ],
+          "shortNameExcludes": "加算"
+        },
+        "operator": ">=",
+        "value": 2
+      },
+      "finding": {
+        "main": {
+          "id": "home-management-twice",
+          "code": "R705",
+          "title": "在医総管・施医総管",
+          "detail": "月1回だけなのに{count}回算定"
+        }
+      }
+    },
+    {
+      "id": "seikatsu-first-visit",
+      "name": "初診料を算定した月の生活習慣病管理料",
+      "enabled": true,
+      "predicate": {
+        "type": "periodCheck",
+        "period": "month",
+        "target": {
+          "match": {
+            "shortNameIncludes": "初診料",
+            "shortNameExcludes": "加算"
+          },
+          "lacks": {
+            "shortNameIncludes": [
+              "在医総管",
+              "施医総管",
+              "施設総管",
+              "在宅時医学総合管理料",
+              "施設入居時等医学総合管理料"
+            ],
+            "shortNameExcludes": "加算"
+          }
+        },
+        "match": {
+          "shortNameIncludes": "生活習慣病管理料",
+          "shortNameExcludes": "加算"
+        },
+        "operator": ">=",
+        "value": 1
+      },
+      "finding": {
+        "main": {
+          "id": "seikatsu-first-visit",
+          "code": "R307",
+          "title": "生活習慣病管理料",
+          "detail": "初診料と同じ月に算定"
+        }
+      }
+    },
+    {
+      "id": "seikatsu-twice",
+      "name": "生活習慣病管理料の月2回以上の算定",
+      "enabled": true,
+      "predicate": {
+        "type": "periodCheck",
+        "period": "month",
+        "target": {
+          "lacks": {
+            "shortNameIncludes": [
+              "在医総管",
+              "施医総管",
+              "施設総管",
+              "在宅時医学総合管理料",
+              "施設入居時等医学総合管理料"
+            ],
+            "shortNameExcludes": "加算"
+          }
+        },
+        "match": {
+          "shortNameIncludes": "生活習慣病管理料",
+          "shortNameExcludes": "加算"
+        },
+        "operator": ">=",
+        "value": 2
+      },
+      "finding": {
+        "main": {
+          "id": "seikatsu-twice",
+          "code": "R308",
+          "title": "生活習慣病管理料",
+          "detail": "月1回だけなのに{count}回算定"
+        }
+      }
+    },
+    {
+      "id": "seikatsu-plan-document",
+      "name": "生活習慣病の計画書を4か月以内に渡しているか",
+      "enabled": true,
+      "predicate": {
+        "type": "documentCheck",
+        "fee": {
+          "shortNameIncludes": "生活習慣病管理料",
+          "shortNameExcludes": "加算"
+        },
+        "months": 4
+      },
+      "finding": {
+        "main": {
+          "id": "seikatsu-plan-old",
+          "code": "R309",
+          "title": "生活習慣病管理料",
+          "detail": "計画書が{months}か月以上前（{last}）",
+          "level": "confirm"
+        },
+        "none": {
+          "id": "seikatsu-plan-none",
+          "code": "R310",
+          "title": "生活習慣病管理料",
+          "detail": "計画書のファイルがない",
+          "level": "confirm"
+        }
+      }
+    },
+    {
+      "id": "tokutei-guidance",
+      "name": "特定疾患療養管理料と、在宅療養指導管理料などの重なり",
+      "enabled": true,
+      "predicate": {
+        "type": "periodCheck",
+        "period": "month",
+        "target": {
+          "match": {
+            "shortNameIncludes": [
+              "在宅自己注射指導管理料",
+              "在宅小児低血糖症患者指導管理料",
+              "在宅妊娠糖尿病患者指導管理料",
+              "在宅自己腹膜灌流指導管理料",
+              "在宅血液透析指導管理料",
+              "在宅酸素療法指導管理料",
+              "在宅中心静脈栄養法指導管理料",
+              "在宅成分栄養経管栄養法指導管理料",
+              "在宅小児経管栄養法指導管理料",
+              "在宅半固形栄養経管栄養法指導管理料",
+              "在宅自己導尿指導管理料",
+              "在宅人工呼吸指導管理料",
+              "在宅持続陽圧呼吸療法指導管理料",
+              "在宅ハイフローセラピー指導管理料",
+              "在宅麻薬等注射指導管理料",
+              "在宅腫瘍化学療法注射指導管理料",
+              "在宅強心剤持続投与指導管理料",
+              "在宅悪性腫瘍等患者指導管理料",
+              "在宅悪性腫瘍患者指導管理料",
+              "在宅寝たきり患者処置指導管理料",
+              "在宅自己疼痛管理指導管理料",
+              "在宅振戦等刺激装置治療指導管理料",
+              "在宅迷走神経電気刺激治療指導管理料",
+              "在宅仙骨神経刺激療法指導管理料",
+              "在宅舌下神経電気刺激療法指導管理料",
+              "在宅肺高血圧症患者指導管理料",
+              "在宅気管切開患者指導管理料",
+              "在宅喉頭摘出患者指導管理料",
+              "在宅難治性皮膚疾患処置指導管理料",
+              "在宅植込型補助人工心臓(非拍動流型)指導管理料",
+              "在宅経腸投薬指導管理料",
+              "在宅腫瘍治療電場療法指導管理料",
+              "在宅経肛門的自己洗腸指導管理料",
+              "在宅中耳加圧療法指導管理料",
+              "在宅抗菌薬吸入療法指導管理料",
+              "皮膚科特定疾患指導管理料"
+            ],
+            "shortNameExcludes": "加算"
+          },
+          "lacks": {
+            "shortNameIncludes": [
+              "在医総管",
+              "施医総管",
+              "施設総管",
+              "在宅時医学総合管理料",
+              "施設入居時等医学総合管理料"
+            ],
+            "shortNameExcludes": "加算"
+          }
+        },
+        "match": {
+          "shortNameIncludes": "特定疾患療養管理料",
+          "shortNameExcludes": "加算"
+        },
+        "operator": ">=",
+        "value": 1
+      },
+      "finding": {
+        "main": {
+          "id": "tokutei-guidance",
+          "code": "R311",
+          "title": "特定疾患療養管理料",
+          "detail": "在宅療養・皮膚科の指導管理料と同じ月に算定"
+        }
+      }
+    },
+    {
+      "id": "tokutei-three",
+      "name": "特定疾患療養管理料の月3回以上の算定",
+      "enabled": true,
+      "predicate": {
+        "type": "periodCheck",
+        "period": "month",
+        "target": {
+          "lacks": {
+            "shortNameIncludes": [
+              "在医総管",
+              "施医総管",
+              "施設総管",
+              "在宅時医学総合管理料",
+              "施設入居時等医学総合管理料"
+            ],
+            "shortNameExcludes": "加算"
+          }
+        },
+        "match": {
+          "shortNameIncludes": "特定疾患療養管理料",
+          "shortNameExcludes": "加算"
+        },
+        "operator": ">=",
+        "value": 3
+      },
+      "finding": {
+        "main": {
+          "id": "tokutei-three",
+          "code": "R312",
+          "title": "特定疾患療養管理料",
+          "detail": "月2回までなのに{count}回算定"
+        }
+      }
+    },
+    {
+      "id": "tokutei-first-visit",
+      "name": "初診料の日から1か月以内の特定疾患療養管理料",
+      "enabled": true,
+      "predicate": {
+        "type": "firstVisitCheck",
+        "fee": {
+          "shortNameIncludes": "特定疾患療養管理料",
+          "shortNameExcludes": "加算"
+        },
+        "first": {
+          "shortNameIncludes": "初診料",
+          "shortNameExcludes": "加算"
+        }
+      },
+      "finding": {
+        "main": {
+          "id": "tokutei-first-visit",
+          "code": "R313",
+          "title": "特定疾患療養管理料",
+          "detail": "{first}の初診料から1か月以内"
+        }
+      }
+    },
+    {
+      "id": "guidance-one-a-month",
+      "name": "在宅療養指導管理料の月2つ以上の算定",
+      "enabled": true,
+      "predicate": {
+        "type": "periodCheck",
+        "period": "month",
+        "match": {
+          "shortNameIncludes": [
+            "在宅自己注射指導管理料",
+            "在宅小児低血糖症患者指導管理料",
+            "在宅妊娠糖尿病患者指導管理料",
+            "在宅自己腹膜灌流指導管理料",
+            "在宅血液透析指導管理料",
+            "在宅酸素療法指導管理料",
+            "在宅中心静脈栄養法指導管理料",
+            "在宅成分栄養経管栄養法指導管理料",
+            "在宅小児経管栄養法指導管理料",
+            "在宅半固形栄養経管栄養法指導管理料",
+            "在宅自己導尿指導管理料",
+            "在宅人工呼吸指導管理料",
+            "在宅持続陽圧呼吸療法指導管理料",
+            "在宅ハイフローセラピー指導管理料",
+            "在宅麻薬等注射指導管理料",
+            "在宅腫瘍化学療法注射指導管理料",
+            "在宅強心剤持続投与指導管理料",
+            "在宅悪性腫瘍等患者指導管理料",
+            "在宅悪性腫瘍患者指導管理料",
+            "在宅寝たきり患者処置指導管理料",
+            "在宅自己疼痛管理指導管理料",
+            "在宅振戦等刺激装置治療指導管理料",
+            "在宅迷走神経電気刺激治療指導管理料",
+            "在宅仙骨神経刺激療法指導管理料",
+            "在宅舌下神経電気刺激療法指導管理料",
+            "在宅肺高血圧症患者指導管理料",
+            "在宅気管切開患者指導管理料",
+            "在宅喉頭摘出患者指導管理料",
+            "在宅難治性皮膚疾患処置指導管理料",
+            "在宅植込型補助人工心臓(非拍動流型)指導管理料",
+            "在宅経腸投薬指導管理料",
+            "在宅腫瘍治療電場療法指導管理料",
+            "在宅経肛門的自己洗腸指導管理料",
+            "在宅中耳加圧療法指導管理料",
+            "在宅抗菌薬吸入療法指導管理料"
+          ],
+          "shortNameExcludes": "加算"
+        },
+        "operator": ">=",
+        "value": 2
+      },
+      "finding": {
+        "main": {
+          "id": "guidance-one-a-month",
+          "code": "R321",
+          "title": "在宅療養指導管理料",
+          "detail": "主なもの1つだけなのに{count}つ算定（{names}）"
+        }
+      }
+    },
+    {
+      "id": "psychotherapy-standard",
+      "name": "精神療法の施設基準の区分",
+      "enabled": true,
+      "predicate": {
+        "type": "periodCheck",
+        "period": "day",
+        "match": {
+          "shortNameIncludes": [
+            "通院精神療法",
+            "在宅精神療法"
+          ],
+          "shortNameExcludes": [
+            "加算",
+            "施設基準不適合"
+          ]
+        },
+        "operator": ">=",
+        "value": 1
+      },
+      "finding": {
+        "main": {
+          "id": "psychotherapy-standard",
+          "code": "R406",
+          "title": "通院・在宅精神療法",
+          "detail": "「施設基準不適合」でない区分で算定"
+        }
+      }
+    },
+    {
+      "id": "phone-management",
+      "name": "電話再診の日の医学管理料",
+      "enabled": true,
+      "specialties": [
+        "電話再診"
+      ],
+      "predicate": {
+        "type": "periodCheck",
+        "period": "day",
+        "match": {
+          "shortNameIncludes": [
+            "管理料",
+            "指導料"
+          ],
+          "shortNameExcludes": [
+            "加算",
+            "生活習慣病管理料",
+            "在宅",
+            "在医総管",
+            "施医総管",
+            "施設総管",
+            "施設入居時"
+          ]
+        },
+        "operator": ">=",
+        "value": 1
+      },
+      "finding": {
+        "main": {
+          "id": "phone-management",
+          "code": "R602",
+          "title": "電話再診",
+          "detail": "{names}は電話では取れない"
+        }
+      }
+    },
+    {
+      "id": "phone-home-psychotherapy",
+      "name": "電話再診の日の在宅精神療法",
+      "enabled": true,
+      "specialties": [
+        "電話再診"
+      ],
+      "predicate": {
+        "type": "periodCheck",
+        "period": "day",
+        "match": {
+          "shortNameIncludes": "在宅精神療法",
+          "shortNameExcludes": "加算"
+        },
+        "operator": ">=",
+        "value": 1
+      },
+      "finding": {
+        "main": {
+          "id": "phone-home-psychotherapy",
+          "code": "R603",
+          "title": "在宅精神療法",
+          "detail": "電話再診で算定",
           "level": "confirm"
         }
       }
