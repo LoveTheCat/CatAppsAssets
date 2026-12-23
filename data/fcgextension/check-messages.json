@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updatedAt": "2026-12-23",
+  "note": "FcgExtensionの月次点検の文言。正本はCatAppsAssetsの data/fcgextension/check-messages.json で、自動で配信される。直したら必ず version を1つ上げ、FcgExtensionの src/shared/check-messages.json にも同じ内容を入れる。番号（R…）は変えず、使い回さない。{date} は日付に置き換わる。",
+  "messages": {
+    "R111": { "title": "訪問日コメント", "detail": "なし" },
+    "R112": { "title": "訪問日コメント", "detail": "{date} の訪問が抜けている" },
+    "R113": { "title": "訪問日コメント", "detail": "{date} は訪問した日でない" },
+    "R114": { "title": "訪問日コメント", "detail": "日付を読めない" },
+    "R501": { "title": "会計", "detail": "確定し直しが必要" },
+    "R502": { "title": "会計", "detail": "確認できず（もう一度点検）" },
+    "R503": { "title": "会計", "detail": "まだ確定していない" }
+  }
+}

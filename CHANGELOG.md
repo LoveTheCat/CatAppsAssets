@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — FcgExtensionの点検結果とヘルプに番号、月次点検の文言を配信
+- `data/fcgextension/check-messages.json` を追加（第1版）。月次点検の文言。FcgExtension v0.104.0 以降が自動で読む。このファイルが正本（FcgExtension#211・#212）。
+- `data/fcgextension/recept-rules.json` 第7版：点検結果の番号（R201〜R403）を足し、文言を短くした。判定の条件は変えていない。前の版の拡張は番号を読み飛ばす。
+- `data/fcgextension/help.json` 第2版：番号（H）と「点検結果の番号」の一覧、v0.104.0の月次点検の説明を追加。前の版の拡張には、その版の説明が出る。
+
 ## 2026-12-23 — FcgExtensionの点検ルール 第6版（文言の短縮だけ）
 - `data/fcgextension/recept-rules.json`：点検結果の文言を「訪問日コメント：なし」のような1行の短い形にした。縦スクロールが増えるため（本人指示）。判定の条件は変えていない。訪問日コメントの日付ごとの文言（カルテなし・訪問でない・読めない・確認できず）も、このファイルから直せるようにした。
 
