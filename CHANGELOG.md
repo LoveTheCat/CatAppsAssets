@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — FcgExtensionのヘルプの文章を配信、設定に版の番号
+- `data/fcgextension/help.json` を追加。FcgExtension v0.102.0 以降が自動で読む。このファイルが正本。直したら `version` を1つ上げる（FcgExtension#202）。
+- `claim-month.json` と `digikar-tuning.json` に `version`（後者は `updatedAt` も）を追加。値は変えていない。前の版の拡張は、足した項目を読み飛ばす（FcgExtension#203）。
+
 ## 2026-12-22 — FcgBackofficeのアイコン
 - FcgBackofficeのアイコン（SVG原本・64px・32/64/180/192/512px）を追加。
 
