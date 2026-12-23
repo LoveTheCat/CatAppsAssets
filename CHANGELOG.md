@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-23 — FcgExtension 業務フロー 第1版の配信
+- `flow.json` を新設：「毎月の業務フロー」の画面の内容。v0.110.0 以降の拡張が読む（FcgExtension#234）。
+
 ## 2026-12-23 — FcgExtension ヘルプ 第7版の配信
 - `help.json` 第7版：居宅計画書のFAX（H303）に、控えのPDFの保存場所とファイル名の説明を追加。拡張の更新は不要（FcgExtension#232）。
 
