@@ -35,6 +35,8 @@ Not allowed:
 - `html/...` — exceptional public static HTML
 - `data/<AppName>/...` — non-secret config/rules JSON mirrored from a private
   app repo for unauthenticated `raw.githubusercontent.com` delivery
+- `data/shared/...` — non-secret JSON read by more than one CatApp. Here the file in this
+  repository is the editable source
 
 Create new directories only when needed.
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 — 点検の関係（FcgOffice・FcgEx）第1版の配信
+- `data/shared/check-relations.json` を足した。FcgOfficeの月次点検とFcgExの点検を「同じ・FcgOfficeだけ・FcgExだけ」に分けた一覧で、FcgOffice v0.65.0 が読む（FcgOffice#60）。FcgExは後で読む予定（FcgExtension#271）。
+
 ## 2026-12-24 — FcgExtension ヘルプ 第17版の配信
 - `help.json` 第17版：受付タブの「お渡し書類の準備」の題名を「外来お渡し書類の準備」に変えた（FcgExtension#269、v0.121.1）。
 
