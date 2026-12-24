@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 — 点検の関係（FcgOffice・FcgEx）第2版の配信
+- `data/shared/check-relations.json` 第2版：FcgOffice v0.66.0 で足した点検に合わせた。FcgExだけだった7つが「同じ」になり、請求もれなど3つを「FcgOfficeだけ」に足した（FcgOffice#63）。
+
 ## 2026-12-24 FcgExtension：ヘルプ第18版・エラーの番号第6版
 - ヘルプに「チェスト算定確認」（H106。FcgExtension v0.123.0から出る）、エラーの番号に E411〜E415 を足した（FcgExtension#272）。
 
