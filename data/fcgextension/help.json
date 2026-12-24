@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": 16,
+  "version": 17,
   "updatedAt": "2026-12-24",
   "note": "FcgExtensionのヘルプの文章。正本はCatAppsAssetsの data/fcgextension/help.json で、自動で配信される。直したら必ず version を1つ上げ（前の文章に戻すときも上げる）、FcgExtensionの src/help/help.json にも同じ内容を入れる。誰でも読める場所に置くので、患者情報・スタッフ名・アカウント・内部のURLは書かない。itemsの from・until は、その説明が合う拡張の版の範囲（省略すると制限なし）。 code は項目の番号（H…）で、変えず、使い回さない。",
   "sections": [
@@ -1320,7 +1320,7 @@
       "id": "reception-hand",
       "code": "H201",
       "section": "reception",
-      "title": "お渡し書類の準備",
+      "title": "外来お渡し書類の準備",
       "words": [
         "CPAP",
         "シーパップ",
