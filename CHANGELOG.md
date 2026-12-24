@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 FcgExtension：ヘルプ第18版・エラーの番号第6版
+- ヘルプに「チェスト算定確認」（H106。FcgExtension v0.123.0から出る）、エラーの番号に E411〜E415 を足した（FcgExtension#272）。
+
 ## 2026-12-24 — FcgExtension 業務フロー 第4版の配信
 - `flow.json` 第4版：レセプト点検の順番を「FcgEx → マイティーチェッカー → FcgOffice」に変えた。FcgOfficeを提出前の最後の確認にする（本人決定、FcgOffice#63）。
 
