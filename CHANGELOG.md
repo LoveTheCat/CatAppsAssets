@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — FcgExtension チェスト算定確認のルール第2版・ヘルプ第20版
+- `chest-rules.json` 第2版：睡眠検査の機種ごとの決まり（アプノ8・スリーププロファイラー）と、要確認の文を足した。機種ごとの決まりは FcgExtension v0.125.0 から使う。前の版でも読める（FcgExtension#280）。
+- ヘルプ：月次点検の3段の並びと新しいボタン名（v0.125.0から出る。FcgExtension#279）。
+
 ## 2026-12-24 — FcgExtension チェスト算定確認のルール第1版・ヘルプ第19版
 - `data/fcgextension/chest-rules.json` を足した。「チェスト算定確認」の判定の語句と、要確認の文。FcgExtension v0.124.0 から読む（FcgExtension#276）。
 
