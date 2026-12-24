@@ -52,6 +52,22 @@ Example:
 
 The asset must be a real PNG and must be safe to expose publicly. Application code remains in each application's own repository.
 
+### 配色のルール（2026-12-24 本人承認、#40）
+
+地の塗り方で用途、色でアプリを示す。新しいアプリは、同じ用途でまだ使っていない色を選ぶ。
+
+| 用途 | 地 | 絵 | 差し色 |
+|---|---|---|---|
+| 個人用（Cat〜） | アプリの色 | `#ffffff` | `#ffd86b` |
+| クリニック用（Fcg〜） | `#ffffff`＋アプリの色の枠 | アプリの色 | `#f0b429` |
+| 裏方（認証・配信・管理など） | `#1f3b57` | 白系 | 自由 |
+
+- 個人用：CatMemos `#c77700`、CatNote `#2563c9`、CatJewels `#b8326f`、CatCard `#23854a`、CatHub `#7442c8`、CatMobile `#c8452d`、CatRealEstate `#0e7490`
+- クリニック用：FcgOffice `#0b7a7d`、FcgPortal `#1769d2`、FcgBackoffice `#2e7d32`、FcgChatworkEx `#d0342c`、FcgCore `#4a5568`、FcgRecruit `#c96a00`
+- 例外：LoveLogは写真。CatGPT（未使用）とFcgDigikarEx（廃止）は旧配色のまま。
+- 180/192/512pxは角丸なしの全面塗り。クリニック用は枠を付けず白地にする。
+- 16pxで明るいタブと暗いタブに並べ、見分けられることを確かめる。
+
 ## Ownership
 
 CatAppsAssets is the SSOT and public delivery surface for CatApps public static assets. CatAppsDoctor is a diagnostic/recovery application and must not be used as a general asset host.

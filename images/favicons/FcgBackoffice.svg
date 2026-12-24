@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FcgBackoffice">
-  <rect width="64" height="64" rx="14" fill="#2F5D4E"/>
-  <rect x="11" y="38" width="11" height="14" rx="2.5" fill="#F7F3EC"/>
-  <rect x="26.5" y="30" width="11" height="22" rx="2.5" fill="#F7F3EC"/>
-  <rect x="42" y="22" width="11" height="30" rx="2.5" fill="#F7F3EC"/>
-  <circle cx="21" cy="20" r="8.5" fill="#C9A24B"/>
-  <path d="M17.6 15.6 21 20l3.4-4.4M21 20v5M18 20.4h6M18 22.9h6" fill="none" stroke="#2F5D4E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="#ffffff" stroke="#2e7d32" stroke-width="3"/>
+  <rect x="11" y="38" width="11" height="14" rx="2.5" fill="#2e7d32"/>
+  <rect x="26.5" y="30" width="11" height="22" rx="2.5" fill="#2e7d32"/>
+  <rect x="42" y="22" width="11" height="30" rx="2.5" fill="#2e7d32"/>
+  <circle cx="21" cy="20" r="8.5" fill="#f0b429"/>
+  <path d="M17.6 15.6 21 20l3.4-4.4M21 20v5M18 20.4h6M18 22.9h6" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
