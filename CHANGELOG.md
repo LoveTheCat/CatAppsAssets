@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 — FcgExtension 業務フロー 第4版の配信
+- `flow.json` 第4版：レセプト点検の順番を「FcgEx → マイティーチェッカー → FcgOffice」に変えた。FcgOfficeを提出前の最後の確認にする（本人決定、FcgOffice#63）。
+
 ## 2026-12-24 — 点検の関係（FcgOffice・FcgEx）第1版の配信
 - `data/shared/check-relations.json` を足した。FcgOfficeの月次点検とFcgExの点検を「同じ・FcgOfficeだけ・FcgExだけ」に分けた一覧で、FcgOffice v0.65.0 が読む（FcgOffice#60）。FcgExは後で読む予定（FcgExtension#271）。
 
