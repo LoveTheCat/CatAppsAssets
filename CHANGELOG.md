@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 — 点検の関係 第2版の配信
+- `data/shared/check-relations.json` 第2版：精神療法と標準型精神分析療法・心身医学療法の行に、見分ける語を足した。FcgOffice v0.66.0 が、点検ごとのオン・オフの単位に使う（FcgOffice#58）。
+
 ## 2026-12-24 — 点検の関係（FcgOffice・FcgEx）第1版の配信
 - `data/shared/check-relations.json` を足した。FcgOfficeの月次点検とFcgExの点検を「同じ・FcgOfficeだけ・FcgExだけ」に分けた一覧で、FcgOffice v0.65.0 が読む（FcgOffice#60）。FcgExは後で読む予定（FcgExtension#271）。
 
