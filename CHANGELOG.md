@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — FcgExtension ヘルプ第31版・通信の設定第3版（FcgExtension#310）
+- `help.json`：マスター管理が患者起点になった（v0.136.0から）説明を足した。前の版の拡張には今までの説明が出る。
+- `digikar-tuning.json`：指示書の算定とみなす名前 `orderFees` を足した。前の版は読まない。通信の間隔は変えていない。
+
 ## 2026-12-25 — FcgExtension ヘルプ第25版（FcgExtension#297）
 - `data/fcgextension/help.json`：「カイポケの実績を入れる」に、v0.132.0から出る［未確定に戻す］・実績の状態・確定済みの扱いを足した。前の版の拡張には今までの説明が出る。
 
