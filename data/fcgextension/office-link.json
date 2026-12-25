@@ -2,5 +2,32 @@
   "schema": 1,
   "officeUrl": "https://script.google.com/a/macros/fcg.world/s/AKfycby694D49Gsg0BLMq41Otx46HKR5gyHR11NCt0BhZFgYlmtvB0wZcJuFEs1PwOmIhRYVCQ/exec",
   "portalUrl": "https://script.google.com/a/macros/fcg.world/s/AKfycbyOvl_DCpIzZi3RT-bun85mFlG0etyHKL-JLtQehwXASd0rwnBcm0btzYWiH3Lodjl_/exec",
-  "updatedAt": "2026-12-19"
+  "updatedAt": "2026-12-25",
+  "sites": [
+    {
+      "id": "portal",
+      "name": "FcgPortal",
+      "url": "portalUrl"
+    },
+    {
+      "id": "digikar",
+      "name": "デジカル",
+      "url": "https://digikar.jp/"
+    },
+    {
+      "id": "mcs",
+      "name": "MCS",
+      "url": "https://www.medical-care.net/patients?tab=all"
+    },
+    {
+      "id": "kaipoke",
+      "name": "カイポケ",
+      "url": "https://r.kaipoke.biz/kaipokebiz/common/COM020101.do?fromBP=true"
+    },
+    {
+      "id": "office",
+      "name": "FcgOffice",
+      "url": "officeUrl"
+    }
+  ]
 }
