@@ -10,6 +10,11 @@
       "url": "portalUrl"
     },
     {
+      "id": "office",
+      "name": "FcgOffice",
+      "url": "officeUrl"
+    },
+    {
       "id": "digikar",
       "name": "デジカル",
       "url": "https://digikar.jp/"
@@ -23,11 +28,6 @@
       "id": "kaipoke",
       "name": "カイポケ",
       "url": "https://r.kaipoke.biz/kaipokebiz/common/COM020101.do?fromBP=true"
-    },
-    {
-      "id": "office",
-      "name": "FcgOffice",
-      "url": "officeUrl"
     }
   ]
 }
