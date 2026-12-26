@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27 — FcgExtension：患者マスターの分類・ヘルプ（FcgExtension#328）
+- `data/fcgextension/patient-groups.json` を足した（患者の一覧のくくりと状態の名前・順番・判定の月数）。FcgEx v0.141.0 から自動で読む。
+- `help.json`：マスター管理の新しい一覧の説明。
+
 ## 2026-12-26 — FcgExtension ヘルプ第37版（FcgExtension#325）
 - `help.json`：マスター管理の訪問の状態の意味を、請求で決めた言葉に直した。
 
