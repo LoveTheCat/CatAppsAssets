@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — 入口ページのアプリ名（CatWidgets#2）
+- `html/launch/`：アイコンの一覧の CatWidgets を CatPortal にした。ほかは変えていない。
+
 ## 2026-12-26 — CatPortalのアイコン（CatWidgets#2）
 - CatWidgetsをCatPortalに改名するため、同じ図案を `images/favicons/CatPortal.*` と `images/icons/CatPortal/` に置いた。CatWidgetsの分は残す。
 
