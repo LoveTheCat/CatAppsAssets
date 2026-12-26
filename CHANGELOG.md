@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — CatPortalのアイコン（CatWidgets#2）
+- CatWidgetsをCatPortalに改名するため、同じ図案を `images/favicons/CatPortal.*` と `images/icons/CatPortal/` に置いた。CatWidgetsの分は残す。
+
 ## 2026-12-25 — FcgExtension ヘルプ第33版・エラーの番号第11版・ミニランチャーの並び（FcgExtension#313・#314・#315）
 - `help.json`：v0.138.0 のボタン名と、時間のかかる作業の順番待ち・ミニランチャーの説明を足した。前の版の拡張には今までの説明が出る。
 - `error-messages.json`：E904（ミニランチャーの設定を保存できない）と、順番待ちの文を足した。前からある番号と語は変えていない。
