@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-26 — FcgExtension ヘルプ第34版（FcgExtension#319）
+- `help.json`：［FAXの送付の記録］の場所を「居宅計画書を送る」の欄に直した（v0.138.1から）。前の版の拡張には今までの説明が出る。
+
 ## 2026-12-26 — 入口ページのアプリ名（CatWidgets#2）
 - `html/launch/`：アイコンの一覧の CatWidgets を CatPortal にした。ほかは変えていない。
 
