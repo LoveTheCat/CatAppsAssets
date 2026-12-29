@@ -52,7 +52,7 @@ The asset must be a real PNG and must be safe to expose publicly. Application co
 | クリニック用（Fcg〜） | `#ffffff`＋アプリの色の枠 | アプリの色 | `#f0b429` |
 | 裏方（認証・配信・管理など） | `#1f3b57` | 白系 | 自由 |
 
-- 個人用：CatMemos `#c77700`、CatNote `#2563c9`、CatJewels `#b8326f`、CatCard `#23854a`、CatHub `#7442c8`、CatMobile `#c8452d`、CatRealEstate `#0e7490`、CatNews `#5b7c12`
+- 個人用：CatMemos `#c77700`、CatNote `#2563c9`、CatJewels `#b8326f`、CatCard `#23854a`、CatHub `#7442c8`、CatMobile `#c8452d`、CatRealEstate `#0e7490`、CatNews `#5b7c12`、CatBooks `#7a4526`
 - クリニック用：FcgOffice `#0b7a7d`、FcgPortal `#1769d2`、FcgBackoffice `#2e7d32`、FcgChatworkEx `#d0342c`、FcgCore `#4a5568`、FcgRecruit `#c96a00`
 - CatCastle（裏方）：猫の耳を屋根にした城（2026-12-29 作り直し）。`CatCastleConsole` は旧名で、古い参照のために同じ絵を置く。
 - 例外：LoveLogは写真。CatGPT（未使用）とFcgDigikarEx（廃止）は旧配色のまま。
