@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-title" content="CatApp" id="appTitle">
 <link rel="apple-touch-icon" href="" id="touchIcon">
 <link rel="icon" href="" id="favIcon">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com"><link rel="preconnect" href="https://www.gstatic.com">
 <title>CatApp</title>
-<!-- CatApps launch page (v0.4.0 / 2026-12-30). GASアプリをiPhoneのホーム画面から開くための入口。
+<!-- CatApps launch page (v0.5.0 / 2026-12-30). GASアプリをiPhoneのホーム画面から開くための入口。
      GASのURLはページに書かず、URLの#以降（サーバーへ送られない）にだけ持つ。 -->
 <style>
   html,body{margin:0;height:100%;background:#171717;color:#eee;font-family:-apple-system,system-ui,sans-serif}
@@ -104,6 +105,8 @@
     var load=function(){try{var x=JSON.parse(localStorage.getItem(KEY)||'null');return x&&x.origin&&x.token?x:null}catch(e){return null}};
     var APP='catapps_home_app:';
     // アプリのログインの控えは、CatAuthのログイン（KEY）が期限内のときだけ返す
+    // アプリの端末内の保存（前回の一覧・書きかけ・設定）も預かる。渡すのは預けたoriginにだけ
+    var DATA='catapps_home_data:';
     var alive=function(x){try{var b=x.token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');while(b.length%4)b+='=';return Number(JSON.parse(atob(b)).exp)>Date.now()}catch(e){return false}};
     var wipe=function(){Object.keys(localStorage).forEach(function(k){if(k.indexOf(APP)===0)localStorage.removeItem(k)})};
     window.addEventListener('message',function(ev){
@@ -114,14 +117,18 @@
         if(d.op==='get')ev.source.postMessage({type:'catauth-home-reply',token:same?x.token:''},ev.origin);
         else if(d.op==='put'&&typeof d.token==='string'&&d.token&&d.token.length<4096)localStorage.setItem(KEY,JSON.stringify({origin:ev.origin,token:d.token}));
         else if(d.op==='clear'&&same){localStorage.removeItem(KEY);wipe()}
-        else if(d.op==='appGet')ev.source.postMessage({type:'catauth-home-reply',nonce:String(d.nonce||''),token:x&&alive(x)&&localStorage.getItem(APP+ev.origin)||''},ev.origin);
+        else if(d.op==='appGet')ev.source.postMessage({type:'catauth-home-reply',nonce:String(d.nonce||''),data:localStorage.getItem(DATA+ev.origin)||'',token:x&&alive(x)&&localStorage.getItem(APP+ev.origin)||''},ev.origin);
         else if(d.op==='appPut'&&typeof d.token==='string'&&d.token&&d.token.length<4096)localStorage.setItem(APP+ev.origin,d.token);
+        else if(d.op==='dataPut'&&typeof d.data==='string'){if(d.data.length>3e6)return;try{localStorage.setItem(DATA+ev.origin,d.data)}catch(e){localStorage.removeItem(DATA+ev.origin)}}
         else if(d.op==='appClear')localStorage.removeItem(APP+ev.origin);
       }catch(e){}
     });
     var u=p.u+(p.u.indexOf('?')>=0?'&':'?')+'sidebar=1';
     var f=document.createElement('iframe');f.src=u;f.allow='autoplay; clipboard-read; clipboard-write';
-    document.body.innerHTML='';document.body.appendChild(f);
+    // 読み込みの間は、白い画面でなくアプリのアイコンを出す
+    f.style.background='transparent';f.onload=function(){setTimeout(function(){f.style.background='#fff'},1500)};
+    var w=document.createElement('img');w.src=icon;w.alt='';w.className='icon';w.style.cssText='position:fixed;left:50%;top:42%;margin:-48px 0 0 -48px';
+    document.body.innerHTML='';document.body.appendChild(w);document.body.appendChild(f);
   }else{
     location.replace(p.u);
   }
