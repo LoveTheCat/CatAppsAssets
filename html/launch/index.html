@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="" id="touchIcon">
 <link rel="icon" href="" id="favIcon">
 <title>CatApp</title>
-<!-- CatApps launch page (v0.3.0 / 2026-12-30). GASアプリをiPhoneのホーム画面から開くための入口。
+<!-- CatApps launch page (v0.4.0 / 2026-12-30). GASアプリをiPhoneのホーム画面から開くための入口。
      GASのURLはページに書かず、URLの#以降（サーバーへ送られない）にだけ持つ。 -->
 <style>
   html,body{margin:0;height:100%;background:#171717;color:#eee;font-family:-apple-system,system-ui,sans-serif}
@@ -102,6 +102,10 @@
     // ログイン状態の控え：埋め込みの中の保存場所はアプリを閉じると消えるため、ここで預かる。預けたページと同じoriginにだけ返す。
     var KEY='catapps_home_sso';
     var load=function(){try{var x=JSON.parse(localStorage.getItem(KEY)||'null');return x&&x.origin&&x.token?x:null}catch(e){return null}};
+    var APP='catapps_home_app:';
+    // アプリのログインの控えは、CatAuthのログイン（KEY）が期限内のときだけ返す
+    var alive=function(x){try{var b=x.token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');while(b.length%4)b+='=';return Number(JSON.parse(atob(b)).exp)>Date.now()}catch(e){return false}};
+    var wipe=function(){Object.keys(localStorage).forEach(function(k){if(k.indexOf(APP)===0)localStorage.removeItem(k)})};
     window.addEventListener('message',function(ev){
       var d=ev.data;
       if(!d||d.type!=='catauth-home'||!ev.source||!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(ev.origin))return;
@@ -109,7 +113,10 @@
       try{
         if(d.op==='get')ev.source.postMessage({type:'catauth-home-reply',token:same?x.token:''},ev.origin);
         else if(d.op==='put'&&typeof d.token==='string'&&d.token&&d.token.length<4096)localStorage.setItem(KEY,JSON.stringify({origin:ev.origin,token:d.token}));
-        else if(d.op==='clear'&&same)localStorage.removeItem(KEY);
+        else if(d.op==='clear'&&same){localStorage.removeItem(KEY);wipe()}
+        else if(d.op==='appGet')ev.source.postMessage({type:'catauth-home-reply',nonce:String(d.nonce||''),token:x&&alive(x)&&localStorage.getItem(APP+ev.origin)||''},ev.origin);
+        else if(d.op==='appPut'&&typeof d.token==='string'&&d.token&&d.token.length<4096)localStorage.setItem(APP+ev.origin,d.token);
+        else if(d.op==='appClear')localStorage.removeItem(APP+ev.origin);
       }catch(e){}
     });
     var u=p.u+(p.u.indexOf('?')>=0?'&':'?')+'sidebar=1';
